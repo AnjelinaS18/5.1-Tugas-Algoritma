@@ -1,0 +1,29 @@
+def kategorikan_nilai():
+    input_nilai = input("Masukkan nilai mahasiswa (pisahkan dengan koma): ")
+    string_nilai_list = [nilai.strip() for nilai in input_nilai.split(',')]
+    
+    try:
+        nilai_mahasiswa = [int(n) for n in string_nilai_list if n]
+    except ValueError:
+        print("Input tidak valid. Pastikan semua nilai adalah angka.")
+        return
+
+    print("\n--- Hasil Kategori ---")
+    
+    for nilai in nilai_mahasiswa:
+        kategori = ""
+        # Aturan: >= 85: A, 70-84: B, 55-69: C, <55: D
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 70: # 70 <= nilai <= 84
+            kategori = "B"
+        elif nilai >= 55: # 55 <= nilai <= 69
+            kategori = "C"
+        else: # nilai < 55
+            kategori = "D"
+            
+        print(f"Nilai: {nilai}  {kategori}")
+
+# --- PANGGIL FUNGSI AGAR PROGRAM BISA DIJALANKAN ---
+# [span_1](start_span)Contoh output: Nilai: 89  A[span_1](end_span)[span_2](start_span), Nilai: 50 D[span_2](end_span)
+kategorikan_nilai()
